@@ -1,23 +1,24 @@
 # Crypto Price Tracker
 
-This a project i did following a tut on how to use coingeko api to get stats and using react to create this tracker.
+A React dashboard that requests the top 100 cryptocurrencies by market cap from CoinGecko and displays prices in INR, trading volume, market cap, and 24-hour price changes. Search filters the fetched results by coin name. The app fetches once on load; it does not stream prices or poll for updates.
 
-## Description
+[Hosted demo](https://crypto-price-tracker-ten.vercel.app) — prices may not appear if the upstream CoinGecko API is unavailable.
 
-In this project my main focus was to get more into react and learn how to use the hooks. Along with that i also learnt how to use Axios to fetch data from a thir party api.
+## Run locally
 
+With Node.js and npm installed, run from the repository root:
 
+```sh
+npm install
+npm start
+```
 
-## Link to the hosted webapp
+If `npm start` fails with `ERR_OSSL_EVP_UNSUPPORTED` on Node.js with OpenSSL 3, the locked Webpack 4.44.2 needs the legacy provider. In a POSIX-compatible shell, retry with this temporary workaround for the start command only:
 
-* [Crypto Price Tracker](https://crypto-price-tracker-ten.vercel.app)
+```sh
+NODE_OPTIONS=--openssl-legacy-provider npm start
+```
 
-## Authors
+Open [http://localhost:3000](http://localhost:3000). The app serves its dashboard at `/`; there is no project backend or API route. The browser calls CoinGecko's `/api/v3/coins/markets` endpoint directly, so results depend on network access and a successful response. Failed requests are logged in the browser console.
 
-* Adwaiy Randale
-* Mail [adflarezero3@gmail.com]
-* Twitter [@Adwaiy R](https://twitter.com/adwaiyr)
-
-
-
-## Acknowledgments
+The application code does not read any project-specific environment variables. No `.env` setup or API key is used by the current request.
